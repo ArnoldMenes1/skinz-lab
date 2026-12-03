@@ -32,7 +32,7 @@
     </nav>
     <div class="header-actions">
       <a class="header-link" href="#how-it-works">Comment commander</a>
-      <button class="cart-button" id="cart-open" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Panier</span><b id="cart-count">0</b></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème clair" title="Passer au thème clair"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Thème</span></button><button class="cart-button" id="cart-open" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Panier</span><b id="cart-count">0</b></button>
       <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -96,6 +96,6 @@
   </main>
   <footer class="site-footer"><div class="footer-top"><a class="brand footer-brand" href="#" aria-label="SKINZ LAB, accueil"><svg class="brand-mark" viewBox="0 0 220 90" aria-hidden="true"><path d="M70 8 Q83 -3 94 10 L105 2 L117 15 L135 7 L143 23" class="crown"/><text x="8" y="49" class="logo-top">SKINZ</text><text x="48" y="82" class="logo-bottom">LAB</text><path d="M46 87 Q105 78 174 86" class="logo-swipe"/></svg></a><p>STYLE. PROTECTION. PERSONALITY.</p><a href="#top" class="back-top">REMONTER ↑</a></div><div class="footer-bottom"><span>© <span id="year"></span> SKINZ LAB. ALL STYLE RESERVED.</span><span>BUILT FOR YOUR EVERYDAY.</span><span>MADE TO STAND OUT <b>✳</b></span></div></footer>
   <div class="cart-overlay" id="cart-overlay" hidden></div><aside class="cart-drawer" id="cart-drawer" aria-label="Panier" aria-hidden="true"><div class="drawer-header"><div><span class="eyebrow">YOUR SELECTION</span><h2>Ton panier <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="cart-close" aria-label="Fermer le panier">×</button></div><div class="cart-items" id="cart-items"><div class="empty-cart"><span>✳</span><h3>Ton panier est vide.</h3><p>Le prochain détail qui change tout t'attend dans la collection.</p><button class="button button-lime" id="continue-shopping">Explorer les designs</button></div></div><div class="drawer-footer"><p>Le contenu du panier est une sélection indicative. Disponibilité, prix et compatibilité seront confirmés avant toute commande.</p><a class="button button-lime button-full" href="#order" id="cart-order">Préparer une demande <span>↗</span></a><span class="cash-note">🤝 Paiement en main propre uniquement</span></div></aside>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="cursor-glow" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
