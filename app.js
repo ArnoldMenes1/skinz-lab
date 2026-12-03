@@ -1,6 +1,6 @@
 const products = {
   "01": {name:"NO RULES", detail:"Graffiti / Purple edition", mark:"NO"},
-  "02": {name:"FORM SHIFT", detail:"Abstract / Lime edition", mark:"FS"},
+  "02": {name:"FORM SHIFT", detail:"Abstract / Coral edition", mark:"FS"},
   "03": {name:"CORE MARK", detail:"Minimal / Mono edition", mark:"SL"},
   "04": {name:"STAY WEIRD", detail:"Graffiti / Silver edition", mark:"SW"},
   "05": {name:"OUT OF LINE", detail:"Abstract / Violet edition", mark:"OL"},
