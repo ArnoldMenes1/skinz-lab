@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101216"><title>Administration — SKINZ LAB</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/styles.css">
+<script src="/admin.js" defer></script>
+<style>
+.admin-main{min-height:75vh;padding:65px max(5vw,22px) 100px;max-width:1200px;margin:auto}
+.admin-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:35px}
+.admin-head h1{font-size:clamp(38px,5vw,64px);line-height:1.05;letter-spacing:-.06em;margin:12px 0}
+.admin-head p{color:var(--muted);font-size:11px;max-width:540px}
+.admin-panel{max-width:480px;margin:45px auto;padding:30px;background:var(--charcoal);border:1px solid var(--line);border-radius:12px}
+.admin-panel label{display:block;font-size:10px;font-weight:700;margin-bottom:8px}
+.admin-panel input{width:100%;padding:13px 14px;background:#14151b;color:var(--paper);border:1px solid var(--line);border-radius:6px;margin-bottom:15px}
+.admin-feedback{font-size:10px;color:var(--accent);margin-top:14px;min-height:18px}
+.admin-toolbar{display:flex;align-items:center;gap:10px}.admin-toolbar button{border:1px solid var(--line);background:transparent;color:var(--paper);padding:9px 14px;border-radius:5px;font-size:9px;font-weight:700;cursor:pointer}
+.order-list{display:grid;gap:16px}.admin-order{padding:22px;background:var(--charcoal);border:1px solid var(--line);border-radius:10px}
+.admin-order-top{display:flex;justify-content:space-between;gap:20px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:16px}
+.admin-order h2{font-size:16px;margin:0}.admin-order small,.admin-muted{color:var(--muted);font-size:9px}
+.admin-order-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.admin-order-grid div{min-width:0}.admin-order-grid b{display:block;font-size:9px;color:var(--accent);letter-spacing:.08em;margin-bottom:4px}.admin-order-grid span{font-size:11px;overflow-wrap:anywhere}
+.admin-files{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.admin-file{width:150px;border:1px solid var(--line);border-radius:6px;overflow:hidden}.admin-file img{width:100%;height:105px;object-fit:cover;display:block;background:#eee}.admin-file a{display:block;padding:8px;font-size:8px;color:var(--paper);overflow-wrap:anywhere}
+.admin-notes{margin-top:15px;padding:12px;background:rgba(255,255,255,.035);border-radius:5px;color:var(--muted);font-size:10px;white-space:pre-wrap}
+body[data-theme="light"] .admin-panel,body[data-theme="light"] .admin-order{background:#fff;border-color:rgba(23,23,28,.13)}
+body[data-theme="light"] .admin-panel input{background:#f7f6f4;color:#17171c}
+body[data-theme="light"] .admin-toolbar button{color:#17171c;border-color:rgba(23,23,28,.2)}
+body[data-theme="light"] .admin-file a{color:#17171c}
+@media(max-width:700px){.admin-head{align-items:start;flex-direction:column}.admin-order-grid{grid-template-columns:1fr 1fr}.admin-toolbar{width:100%}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 220 90" role="img" aria-label="SKINZ LAB"><path d="M70 8 Q83 -3 94 10 L105 2 L117 15 L135 7 L143 23" class="crown"/><text x="8" y="49" class="logo-top">SKINZ</text><text x="48" y="82" class="logo-bottom">LAB</text><path d="M46 87 Q105 78 174 86" class="logo-swipe"/></svg></a><div class="header-actions"><button class="theme-toggle" id="theme-toggle" type="button"><span class="theme-icon">☼</span><span class="theme-label">Thème</span></button><a class="header-link" href="/">Retour au site ↗</a></div></header>
+<main class="admin-main">
+<div class="admin-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE WORKSPACE / SKINZ LAB</div><h1>Demandes<br><span class="marker-word">clients.</span></h1><p>Les demandes, coordonnées, références d'ordinateurs et fichiers joints sont accessibles uniquement après authentification.</p></div><div class="admin-toolbar" id="admin-toolbar" hidden><span id="order-total" class="admin-muted"></span><button id="refresh-orders" type="button">Actualiser ↻</button><button id="logout" type="button">Déconnexion</button></div></div>
+<section class="admin-panel" id="admin-login"><form id="login-form"><label for="admin-token">Clé d'accès administrateur</label><input id="admin-token" type="password" autocomplete="current-password" required placeholder="Saisis ta clé privée"><button class="button button-lime" type="submit">Accéder aux demandes ↗</button><div class="admin-feedback" id="login-feedback" role="status"></div></form></section>
+<section class="order-list" id="order-list" aria-live="polite" hidden></section>
+</main>
+<footer class="site-footer"><div class="footer-bottom"><span>© <span id="year"></span> SKINZ LAB</span><span>PRIVATE ADMINISTRATION</span><span>BUILT FOR YOUR EVERYDAY</span></div></footer>
+<script src="/site.js" defer></script>
+</body></html>
