@@ -25,7 +25,7 @@
    const details=[
     ["CONTACT",order.customer?.contact],["E-MAIL",order.customer?.email],["VILLE",order.customer?.city],
     ["ORDINATEUR",(order.laptop?.brand||"")+" "+(order.laptop?.model||"")],["ÉCRAN / GÉNÉRATION",[order.laptop?.screen,order.laptop?.generation].filter(Boolean).join(" · ")],["DIMENSIONS",[(order.laptop?.widthCm?order.laptop.widthCm+" cm de large":""),(order.laptop?.depthCm?order.laptop.depthCm+" cm de profondeur":"")].filter(Boolean).join(" · ")],
-    ["DESIGN",order.design],["ZONES",(order.zones||[]).join(", ")],["FINITION / QUANTITÉ",[order.finish,order.quantity].filter(Boolean).join(" · ")]
+    ["DESIGN",order.design],["FORMULE / PRIX",order.offer ? order.offer+" · "+(order.unitPriceUSD||"—")+" USD / unité" : (order.zones||[]).join(", ")],["FINITION / QUANTITÉ",[order.finish,order.quantity].filter(Boolean).join(" · ")]
    ];
    details.forEach(([label,value])=>{const cell=document.createElement("div");cell.append(textNode("b",label),textNode("span",value));grid.append(cell);});
    card.append(grid);
