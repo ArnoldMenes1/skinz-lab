@@ -80,3 +80,84 @@ $$('a[href="#order"]').forEach(link=>link.addEventListener("click",()=>{
 }));
 $("#year").textContent=new Date().getFullYear();
 renderCart();
+
+/* Theme preference */
+const themeButton=$("#theme-toggle");
+const themeIcon=themeButton?.querySelector(".theme-icon");
+const themeLabel=themeButton?.querySelector(".theme-label");
+function applyTheme(theme){
+  const selected=theme==="light"?"light":"dark";
+  document.body.dataset.theme=selected;
+  const light=selected==="light";
+  if(themeIcon)themeIcon.textContent=light?"☾":"☼";
+  if(themeLabel)themeLabel.textContent=light?"Clair":"Sombre";
+  themeButton?.setAttribute("aria-label",light?"Activer le thème sombre":"Activer le thème clair");
+  themeButton?.setAttribute("title",light?"Passer au thème sombre":"Passer au thème clair");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",light?"#f6f5f2":"#101216");
+  try{localStorage.setItem("skinz-theme",selected)}catch(error){}
+}
+let savedTheme="dark";
+try{savedTheme=localStorage.getItem("skinz-theme")||"dark"}catch(error){}
+applyTheme(savedTheme);
+themeButton?.addEventListener("click",()=>applyTheme(document.body.dataset.theme==="dark"?"light":"dark"));
+
+/* Pointer glow, subtle parallax and tactile product cards */
+const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+if(finePointer){
+  let pointerFrame;
+  document.addEventListener("pointermove",event=>{
+    if(pointerFrame)return;
+    pointerFrame=requestAnimationFrame(()=>{
+      document.body.style.setProperty("--mouse-x",event.clientX+"px");
+      document.body.style.setProperty("--mouse-y",event.clientY+"px");
+      const hero=$(".hero");
+      if(hero&&event.clientY<hero.getBoundingClientRect().bottom){
+        const rect=hero.getBoundingClientRect();
+        const dx=(event.clientX-rect.left)/rect.width-.5;
+        const dy=(event.clientY-rect.top)/rect.height-.5;
+        document.body.style.setProperty("--pointer-x",(dx*12).toFixed(1)+"px");
+        document.body.style.setProperty("--pointer-y",(dy*10).toFixed(1)+"px");
+      }
+      pointerFrame=null;
+    });
+  },{passive:true});
+  document.addEventListener("pointerover",event=>{
+    if(event.target.closest("a,button,.zone-card,.product-card"))document.body.classList.add("cursor-hover");
+  });
+  document.addEventListener("pointerout",event=>{
+    if(event.target.closest("a,button,.zone-card,.product-card")&&!event.relatedTarget?.closest("a,button,.zone-card,.product-card"))document.body.classList.remove("cursor-hover");
+  });
+  $$(".product-card").forEach(card=>{
+    card.addEventListener("pointermove",event=>{
+      const rect=card.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      card.style.setProperty("--tilt-x",(x*5).toFixed(2)+"deg");
+      card.style.setProperty("--tilt-y",(-y*5).toFixed(2)+"deg");
+    });
+    card.addEventListener("pointerleave",()=>{
+      card.style.setProperty("--tilt-x","0deg");
+      card.style.setProperty("--tilt-y","0deg");
+    });
+  });
+}
+
+/* Scroll reveals: progressive enhancement, with reduced-motion support */
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if("IntersectionObserver" in window&&!reduceMotion){
+  const revealTargets=$$(".section-heading,.product-card,.zone-card,.step-card,.payment-strip,.manifesto-content,.order-content");
+  revealTargets.forEach((element,index)=>{
+    element.classList.add("reveal-item");
+    if(element.matches(".product-card,.zone-card,.step-card"))element.style.transitionDelay=(index%4)*65+"ms";
+  });
+  document.body.classList.add("reveal-ready");
+  const revealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+  revealTargets.forEach(element=>revealObserver.observe(element));
+}
