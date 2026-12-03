@@ -84,3 +84,14 @@ body[data-theme="light"] .theme-toggle:hover{color:#533afd;border-color:#533afd}
 @media(max-width:680px){.theme-toggle{width:37px;height:37px;justify-content:center;padding:0}.theme-label{display:none}.cursor-glow,.cursor-ring{display:none}}
 @media(hover:none),(pointer:coarse){.cursor-glow,.cursor-ring{display:none}.product-card{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.hero-art,.laptop-lid,.under-panel,.keyboard-art,.front-screen,.keys-grid:after,.hero-sticker,.paint,.art-orbit,.manifesto-stamp,.order-badge{animation:none!important;transition:none!important}.reveal-ready .reveal-item{opacity:1;transform:none}}
+
+
+/* Seamless, continuously moving brand ticker */
+.ticker{overflow:hidden;transform:rotate(-1deg) scale(1.02);will-change:transform}
+.ticker-track{display:flex;justify-content:flex-start;align-items:center;flex:0 0 auto;width:max-content;min-width:0;gap:0;animation:ticker-marquee 28s linear infinite;will-change:transform}
+.ticker-group{display:flex;flex:0 0 auto;align-items:center;justify-content:space-around;gap:38px;padding-right:38px;white-space:nowrap}
+.ticker-track i{color:var(--ink);opacity:.72;transition:transform .25s ease}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker:hover .ticker-track i{transform:rotate(90deg) scale(1.18)}
+@keyframes ticker-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;transform:none}}
