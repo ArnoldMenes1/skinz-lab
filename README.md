@@ -24,7 +24,7 @@ There is no online payment integration. Payment is intended to take place in per
 - Charcoal: `#1E1E2A`
 - Mist: `#F2F2F2`
 - Street Violet: `#7C3AED`
-- Neon Lime: `#B8FF2E`
+- Warm Coral: `#F08A65`
 
 ## Local preview
 Open `index.html` in a browser or serve the project root with any static HTTP server.
