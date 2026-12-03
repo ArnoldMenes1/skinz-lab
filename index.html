@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101216">
+  <meta name="description" content="SKINZ LAB — Covers et skins protecteurs pour PC. Personnalise ton setup avec des designs streetwear uniques.">
+  <meta property="og:title" content="SKINZ LAB — Make your setup yours">
+  <meta property="og:description" content="Des covers qui protègent. Un style qui se remarque.">
+  <meta property="og:type" content="website">
+  <title>SKINZ LAB — Make your setup yours</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> DROP 001 — TON SETUP, TES RÈGLES <a href="#collection">Explorer la collection <span aria-hidden="true">↗</span></a></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="SKINZ LAB, accueil">
+      <svg class="brand-mark" viewBox="0 0 220 90" role="img" aria-label="SKINZ LAB">
+        <path d="M70 8 Q83 -3 94 10 L105 2 L117 15 L135 7 L143 23" class="crown"/>
+        <text x="8" y="49" class="logo-top">SKINZ</text>
+        <text x="48" y="82" class="logo-bottom">LAB</text>
+        <path d="M46 87 Q105 78 174 86" class="logo-swipe"/>
+      </svg>
+    </a>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a href="#collection">Collection</a><a href="#zones">Les covers</a><a href="#concept">Notre univers</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-link" href="#how-it-works">Comment commander</a>
+      <button class="cart-button" id="cart-open" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Panier</span><b id="cart-count">0</b></button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-grain"></div><div class="hero-scribble scribble-one">✳</div><div class="hero-scribble scribble-two">↗</div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> PERSONALISE TON TERRAIN DE JEU</div>
+        <h1>Ton PC.<br>Ton <span class="marker-word">terrain.</span><span class="lime-dot">✳</span></h1>
+        <p class="hero-description">Des covers qui protègent. Des designs qui racontent ton style. Fais de ton ordinateur une pièce unique.</p>
+        <div class="hero-ctas"><a class="button button-lime" href="#collection">Découvrir les designs <span>↗</span></a><a class="text-link" href="#zones">Voir les zones couvertes <span>↓</span></a></div>
+        <div class="hero-proof"><div class="proof-avatars"><span>S</span><span>L</span><span>✳</span></div><p><strong>Le détail fait le setup.</strong><br>La différence se voit.</p></div>
+      </div>
+      <div class="hero-art" aria-label="Ordinateur portable personnalisé avec un design SKINZ LAB">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="paint paint-purple"></div><div class="paint paint-lime"></div>
+        <div class="hero-sticker sticker-star">✳</div><div class="hero-sticker sticker-tag">OWN<br>YOUR<br>STYLE</div>
+        <div class="laptop-scene">
+          <div class="laptop-screen"><div class="screen-glow"></div><div class="screen-graffiti">SKINZ<br><em>LAB</em></div><div class="screen-crown">♛</div><span class="screen-tag">DROP / 001</span></div>
+          <div class="laptop-base"><div class="keyboard-lines"></div><div class="trackpad"></div></div>
+        </div>
+        <div class="art-caption"><span>01 / PERSONAL EXPRESSION</span><span>DESIGNED TO STAND OUT</span></div>
+      </div>
+      <div class="hero-bottom"><span>STREET CULTURE / TECH CULTURE</span><span>EST. FOR YOUR EVERYDAY</span><span class="scroll-cue">SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Signature de marque"><div class="ticker-track"><span>PROTECT YOUR TECH</span><i>✳</i><span>OWN YOUR STYLE</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i><span>PROTECT YOUR TECH</span><i>✳</i><span>OWN YOUR STYLE</span><i>✳</i></div></section>
+
+    <section class="section collection-section" id="collection">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DROP 001 / THE FIRST WAVE</div><h2>Le style est<br><span class="marker-word">dans les détails.</span></h2></div><p>Une première sélection de designs pour donner une nouvelle identité à ton ordinateur. Choisis ton univers.</p></div>
+      <div class="filter-row"><div class="filter-list" role="group" aria-label="Filtrer les designs"><button class="filter-chip active" data-filter="all">Tout voir <span>06</span></button><button class="filter-chip" data-filter="graphic">Graffiti</button><button class="filter-chip" data-filter="minimal">Minimal</button><button class="filter-chip" data-filter="abstract">Abstract</button></div><span class="collection-count">COLLECTION / 001</span></div>
+      <div class="product-grid" id="product-grid">
+        <article class="product-card" data-category="graphic"><a class="product-visual visual-purple" href="#order" data-product="01"><span class="product-index">SL / 001</span><span class="visual-crown">♛</span><div class="visual-word">NO<br><i>RULES</i></div><span class="visual-mark">✳</span><span class="visual-label">STREET SERIES</span></a><div class="product-info"><div><h3>NO RULES</h3><p>Graffiti / Purple edition</p></div><button class="add-button" data-add="01" aria-label="Ajouter NO RULES à la sélection">+</button></div></article>
+        <article class="product-card" data-category="abstract"><a class="product-visual visual-lime" href="#order" data-product="02"><span class="product-index">SL / 002</span><div class="abstract-shape shape-a"></div><div class="abstract-shape shape-b"></div><span class="visual-word compact">FORM<br>SHIFT</span><span class="visual-label">ABSTRACT SERIES</span></a><div class="product-info"><div><h3>FORM SHIFT</h3><p>Abstract / Lime edition</p></div><button class="add-button" data-add="02" aria-label="Ajouter FORM SHIFT à la sélection">+</button></div></article>
+        <article class="product-card" data-category="minimal"><a class="product-visual visual-mono" href="#order" data-product="03"><span class="product-index">SL / 003</span><span class="mono-symbol">S<span>L</span></span><span class="mono-orbit"></span><span class="visual-label">CORE SERIES</span></a><div class="product-info"><div><h3>CORE MARK</h3><p>Minimal / Mono edition</p></div><button class="add-button" data-add="03" aria-label="Ajouter CORE MARK à la sélection">+</button></div></article>
+        <article class="product-card" data-category="graphic"><a class="product-visual visual-silver" href="#order" data-product="04"><span class="product-index">SL / 004</span><span class="silver-scribble">STAY<br>WEIRD</span><span class="silver-star">✳</span><span class="visual-label">STREET SERIES</span></a><div class="product-info"><div><h3>STAY WEIRD</h3><p>Graffiti / Silver edition</p></div><button class="add-button" data-add="04" aria-label="Ajouter STAY WEIRD à la sélection">+</button></div></article>
+        <article class="product-card" data-category="abstract"><a class="product-visual visual-violet" href="#order" data-product="05"><span class="product-index">SL / 005</span><div class="violet-rings"></div><span class="visual-word compact">OUT<br>OF LINE</span><span class="visual-label">ABSTRACT SERIES</span></a><div class="product-info"><div><h3>OUT OF LINE</h3><p>Abstract / Violet edition</p></div><button class="add-button" data-add="05" aria-label="Ajouter OUT OF LINE à la sélection">+</button></div></article>
+        <article class="product-card" data-category="minimal"><a class="product-visual visual-black" href="#order" data-product="06"><span class="product-index">SL / 006</span><span class="black-symbol">S<span>✳</span>L</span><span class="black-line"></span><span class="visual-label">CORE SERIES</span></a><div class="product-info"><div><h3>AFTER DARK</h3><p>Minimal / Black edition</p></div><button class="add-button" data-add="06" aria-label="Ajouter AFTER DARK à la sélection">+</button></div></article>
+      </div>
+      <p class="catalog-note">Les visuels présentés illustrent la direction créative de la collection. Les modèles, finitions, compatibilités et tarifs sont à confirmer avant commande.</p>
+    </section>
+
+    <section class="zones-section" id="zones"><div class="section section-inner"><div class="section-heading light-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MORE THAN A STICKER</div><h2>Chaque face a<br><span class="marker-word">son caractère.</span></h2></div><p>Ton ordinateur ne se résume pas à son écran. Habille-le sous tous les angles, selon les surfaces compatibles.</p></div>
+      <div class="zones-grid">
+        <article class="zone-card zone-back"><span class="zone-number">01 / 04</span><div class="zone-illustration laptop-back"><div class="laptop-lid"><span>SL✳</span></div></div><div class="zone-copy"><h3>Coque arrière</h3><p>La première impression. Le design qui te représente.</p></div><span class="zone-arrow">↗</span></article>
+        <article class="zone-card zone-front"><span class="zone-number">02 / 04</span><div class="zone-illustration laptop-front"><div class="front-screen"><span>SKINZ<br><i>LAB</i></span></div><div class="front-base"></div></div><div class="zone-copy"><h3>Face avant</h3><p>Un look affirmé, même lorsque ton PC est fermé.</p></div><span class="zone-arrow">↗</span></article>
+        <article class="zone-card zone-under"><span class="zone-number">03 / 04</span><div class="zone-illustration laptop-under"><div class="under-panel"><span>✳</span><b>SKINZ LAB</b><i></i></div></div><div class="zone-copy"><h3>Sous le PC</h3><p>Le souci du détail, jusque dans les zones discrètes.</p></div><span class="zone-arrow">↗</span></article>
+        <article class="zone-card zone-keys"><span class="zone-number">04 / 04</span><div class="zone-illustration keyboard-art"><div class="keys-grid"></div></div><div class="zone-copy"><h3>Clavier</h3><p>Des touches personnalisées pour un setup cohérent.</p></div><span class="zone-arrow">↗</span></article>
+      </div>
+      <p class="compatibility-note"><span>✳</span> La compatibilité dépend du modèle de PC, de sa finition et de la zone à couvrir. Elle sera vérifiée avant validation de la commande.</p>
+    </div></section>
+
+    <section class="manifesto" id="concept"><div class="manifesto-shape">SL</div><div class="manifesto-content"><div class="eyebrow"><span class="eyebrow-line"></span> THE SKINZ LAB MINDSET</div><h2>La tech a son<br>uniforme. <span class="marker-word">Casse-le.</span></h2><p>SKINZ LAB est né d'une idée simple : ton matériel doit refléter ta personnalité. Des lignes graphiques, des textures urbaines et une protection pensée pour le quotidien.</p><a class="button button-outline" href="#collection">Trouver ton design <span>↗</span></a></div><div class="manifesto-stamp">NOT<br>MADE<br>TO BLEND IN<span>✳</span></div></section>
+
+    <section class="how-section section" id="how-it-works"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SIMPLE / DIRECT / HUMAIN</div><h2>Du choix à la<br><span class="marker-word">remise en main.</span></h2></div><p>Pas de paiement en ligne au lancement. Tu prépares ta demande, on vérifie les détails ensemble, puis le règlement se fait en main propre.</p></div>
+      <div class="steps-grid"><article class="step-card"><span class="step-number">01</span><div class="step-icon">✳</div><h3>Choisis ton design</h3><p>Explore les styles et indique les zones que tu souhaites personnaliser.</p></article><article class="step-card"><span class="step-number">02</span><div class="step-icon">⌕</div><h3>On vérifie ensemble</h3><p>Le modèle exact de ton PC, les dimensions et la disponibilité sont confirmés avant accord.</p></article><article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Remise & paiement</h3><p>On convient d'un lieu et d'un moment. Tu règles directement lors de la remise.</p></article></div>
+      <div class="payment-strip"><div class="payment-icon">🤝</div><div><span class="payment-kicker">MODE DE PAIEMENT AU LANCEMENT</span><h3>Paiement en main propre uniquement.</h3><p>À la remise de la commande, après vérification des éléments convenus.</p></div><span class="payment-status">DISPONIBLE</span></div>
+    </section>
+
+    <section class="order-section" id="order"><div class="order-deco">✳</div><div class="order-content"><div class="eyebrow"><span class="eyebrow-line"></span> READY WHEN YOU ARE</div><h2>Ton setup mérite<br><span class="marker-word">mieux que du stock.</span></h2><p>Un design t'intéresse ? Prépare ta demande et précise ton modèle de PC. On confirme la faisabilité et les modalités de remise avant toute commande.</p><a class="button button-lime" href="mailto:hello@skinzlab.example?subject=Demande%20SKINZ%20LAB">Préparer ma demande <span>↗</span></a><small>Adresse de contact provisoire à remplacer avant lancement commercial.</small></div><div class="order-side"><div class="order-badge">SKINZ<br><b>LAB</b><span>DROP 001</span></div><p>YOUR DEVICE.<br>YOUR CANVAS.</p></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-top"><a class="brand footer-brand" href="#" aria-label="SKINZ LAB, accueil"><svg class="brand-mark" viewBox="0 0 220 90" aria-hidden="true"><path d="M70 8 Q83 -3 94 10 L105 2 L117 15 L135 7 L143 23" class="crown"/><text x="8" y="49" class="logo-top">SKINZ</text><text x="48" y="82" class="logo-bottom">LAB</text><path d="M46 87 Q105 78 174 86" class="logo-swipe"/></svg></a><p>STYLE. PROTECTION. PERSONALITY.</p><a href="#top" class="back-top">REMONTER ↑</a></div><div class="footer-bottom"><span>© <span id="year"></span> SKINZ LAB. ALL STYLE RESERVED.</span><span>BUILT FOR YOUR EVERYDAY.</span><span>MADE TO STAND OUT <b>✳</b></span></div></footer>
+  <div class="cart-overlay" id="cart-overlay" hidden></div><aside class="cart-drawer" id="cart-drawer" aria-label="Panier" aria-hidden="true"><div class="drawer-header"><div><span class="eyebrow">YOUR SELECTION</span><h2>Ton panier <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="cart-close" aria-label="Fermer le panier">×</button></div><div class="cart-items" id="cart-items"><div class="empty-cart"><span>✳</span><h3>Ton panier est vide.</h3><p>Le prochain détail qui change tout t'attend dans la collection.</p><button class="button button-lime" id="continue-shopping">Explorer les designs</button></div></div><div class="drawer-footer"><p>Le contenu du panier est une sélection indicative. Disponibilité, prix et compatibilité seront confirmés avant toute commande.</p><a class="button button-lime button-full" href="#order" id="cart-order">Préparer une demande <span>↗</span></a><span class="cash-note">🤝 Paiement en main propre uniquement</span></div></aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
