@@ -3,7 +3,14 @@
   if (!form) return;
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
-  const modeInputs = $$('input[name="orderMode"]', form);
+  const modeInputs = $('input[name="orderMode"]', form);
+  const offerInputs = $('input[name="offer"]', form);
+  const offerPrice = $("#offer-price");
+  const offers = {back:{label:"Cover du dos du PC",price:10,zones:["Cover du dos du PC"]},keyboard:{label:"Autour du clavier",price:15,zones:["Autour du clavier"]},pack:{label:"Pack complet",price:20,zones:["Cover du dos du PC","Autour du clavier"]}};
+  function selectedOffer(){return offers[$('input[name="offer"]:checked',form)?.value||"back"];}
+  function updateOfferPrice(){if(offerPrice)offerPrice.textContent=selectedOffer().price+" USD";}
+  offerInputs.forEach(input=>input.addEventListener("change",updateOfferPrice));updateOfferPrice();
+
   const designInput = $("#design-files");
   const deviceInput = $("#device-files");
   const submitButton = $("#submit-order");
@@ -121,7 +128,10 @@
           widthCm: values.get("width"),
           depthCm: values.get("depth")
         },
-        zones: values.getAll("zones"),
+        offer: selectedOffer().label,
+        offerCode: values.get("offer"),
+        unitPriceUSD: selectedOffer().price,
+        zones: selectedOffer().zones,
         finish: values.get("finish"),
         quantity: values.get("quantity"),
         customer: {
