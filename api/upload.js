@@ -5,6 +5,16 @@ import { randomUUID } from "node:crypto";
 
 export const config = { api: { bodyParser: false, maxDuration: 30 } };
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
+function isRateLimited(req) {
+  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const buckets = globalThis.__skinzUploadBuckets || (globalThis.__skinzUploadBuckets = new Map());
+  let bucket = buckets.get(ip);
+  if (!bucket || bucket.resetAt < now) bucket = { count: 0, resetAt: now + 60 * 60 * 1000 };
+  bucket.count += 1; buckets.set(ip, bucket);
+  if (buckets.size > 1000) for (const [key, value] of buckets) if (value.resetAt < now) buckets.delete(key);
+  return bucket.count > 24;
+}
 const allowed = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 function field(value) { return Array.isArray(value) ? value[0] : value; }
@@ -12,6 +22,7 @@ function respond(res, status, payload) { res.status(status).setHeader("Cache-Con
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return respond(res, 405, { error: "Méthode non autorisée." });
+  if (isRateLimited(req)) return respond(res, 429, { error: "Trop d’images envoyées depuis cette connexion. Réessaie plus tard." });
   let parsedFiles = [];
   try {
     const form = formidable({ maxFileSize: MAX_FILE_SIZE, maxTotalFileSize: MAX_FILE_SIZE, maxFiles: 1, allowEmptyFiles: false, multiples: false, uploadDir: "/tmp" });
