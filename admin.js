@@ -18,7 +18,9 @@
    const card=document.createElement("article");card.className="admin-order";
    const top=document.createElement("div");top.className="admin-order-top";
    const heading=document.createElement("div");heading.append(textNode("h2",(order.customer?.name||"Client")+" — "+(order.mode||"Demande")),textNode("small","Réf. "+order.id+" · "+new Date(order.createdAt).toLocaleString("fr-FR")));
-   top.append(heading,textNode("small",order.status));card.append(top);
+   top.append(heading,textNode("small",order.status));
+   const remove=textNode("button","Supprimer la demande");remove.type="button";remove.className="admin-delete";remove.addEventListener("click",async()=>{if(!confirm("Supprimer cette demande et tous ses fichiers ? Cette action est définitive."))return;try{const response=await fetch("/api/orders?id="+encodeURIComponent(order.id),{method:"DELETE",headers:{Authorization:"Bearer "+secret}});const result=await response.json();if(!response.ok)throw new Error(result.error||"Suppression impossible.");card.remove();$("#order-total").textContent=Math.max(0,Number.parseInt($("#order-total").textContent,10)-1)+" demande(s)";}catch(error){alert(error.message);}});
+   top.append(remove);card.append(top);
    const grid=document.createElement("div");grid.className="admin-order-grid";
    const details=[
     ["CONTACT",order.customer?.contact],["E-MAIL",order.customer?.email],["VILLE",order.customer?.city],
