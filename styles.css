@@ -95,3 +95,8 @@ body[data-theme="light"] .theme-toggle:hover{color:#533afd;border-color:#533afd}
 .ticker:hover .ticker-track i{transform:rotate(90deg) scale(1.18)}
 @keyframes ticker-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none;transform:none}}
+
+
+/* Keep the signature asterisks clearly visible inside the moving ticker */
+.ticker-group i{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:22px;height:22px;margin:0 2px;font-size:21px;line-height:1;color:var(--ink);opacity:1;visibility:visible;text-shadow:0 1px 0 rgba(255,255,255,.12)}
+.ticker:hover .ticker-group i{transform:rotate(90deg) scale(1.18)}
