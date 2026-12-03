@@ -27,6 +27,8 @@ export default async function handler(req, res) {
         design: String(order.design || "").slice(0, 100),
         laptop: order.laptop,
         zones: Array.isArray(order.zones) ? order.zones.slice(0, 8) : [],
+        finish: String(order.finish || "À conseiller").slice(0, 80),
+        quantity: String(order.quantity || "1").slice(0, 10),
         customer: order.customer,
         notes: String(order.notes || "").slice(0, 2000),
         files: order.files.map(file => ({
