@@ -1,4 +1,4 @@
-import { get, list, put } from "@vercel/blob";
+import { del, get, list, put } from "@vercel/blob";
 import { timingSafeEqual } from "node:crypto";
 
 function authorized(req) {
@@ -8,12 +8,24 @@ function authorized(req) {
   const a = Buffer.from(expected); const b = Buffer.from(received);
   return a.length === b.length && timingSafeEqual(a, b);
 }
+function rateLimited(req) {
+  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const buckets = globalThis.__skinzOrderBuckets || (globalThis.__skinzOrderBuckets = new Map());
+  let bucket = buckets.get(ip);
+  if (!bucket || bucket.resetAt < now) bucket = { count: 0, resetAt: now + 60 * 60 * 1000 };
+  bucket.count += 1; buckets.set(ip, bucket);
+  if (buckets.size > 1000) for (const [key, value] of buckets) if (value.resetAt < now) buckets.delete(key);
+  return bucket.count > 5;
+}
 function json(res, status, data) { res.status(status).setHeader("Cache-Control", "no-store").json(data); }
 
 export default async function handler(req, res) {
   if (req.method === "POST") {
+    if (rateLimited(req)) return json(res, 429, { error: "Trop de demandes depuis cette connexion. Réessaie plus tard." });
     try {
       const order = req.body || {};
+      if (order.website) return json(res, 400, { error: "Demande invalide." });
       if (typeof order !== "object" || !/^[0-9a-f-]{36}$/i.test(String(order.id || ""))) return json(res, 400, { error: "Référence invalide." });
       if (!order.customer?.name || !order.customer?.contact || !order.laptop?.brand || !order.laptop?.model) return json(res, 400, { error: "Les coordonnées et le modèle du PC sont obligatoires." });
       if (!Array.isArray(order.files) || !order.files.some(file => file.category === "device")) return json(res, 400, { error: "Ajoute au moins une photo de ton ordinateur." });
@@ -47,6 +59,17 @@ export default async function handler(req, res) {
     } catch (error) {
       return json(res, 500, { error: "La demande n'a pas pu être enregistrée. Réessaie dans un instant." });
     }
+  }
+
+  if (req.method === "DELETE") {
+    if (!authorized(req)) return json(res, 401, { error: "Accès refusé." });
+    const id = String(req.query.id || "");
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return json(res, 400, { error: "Référence invalide." });
+    try {
+      const { blobs } = await list({ prefix: `orders/${id}/`, limit: 50 });
+      if (blobs.length) await del(blobs.map(blob => blob.pathname));
+      return json(res, 200, { success: true, deleted: blobs.length });
+    } catch (error) { return json(res, 500, { error: "Suppression impossible." }); }
   }
 
   if (req.method === "GET") {
