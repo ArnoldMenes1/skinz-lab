@@ -161,3 +161,15 @@ if("IntersectionObserver" in window&&!reduceMotion){
   },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
   revealTargets.forEach(element=>revealObserver.observe(element));
 }
+
+
+/* Two-way navigation for laptop-skin inspiration galleries */
+document.querySelectorAll("[data-skin-carousel]").forEach(carousel=>{
+ const track=carousel.querySelector("[data-skin-track]");
+ const previous=carousel.querySelector("[data-skin-prev]");
+ const next=carousel.querySelector("[data-skin-next]");
+ if(!track||!previous||!next)return;
+ const distance=()=>Math.max(track.clientWidth*.82,track.querySelector(".skin-photo-card")?.getBoundingClientRect().width||280);
+ previous.addEventListener("click",()=>track.scrollBy({left:-distance(),behavior:"smooth"}));
+ next.addEventListener("click",()=>track.scrollBy({left:distance(),behavior:"smooth"}));
+});
