@@ -110,6 +110,7 @@
       const values = new FormData(form);
       const payload = {
         id: orderId,
+        website: values.get("website"),
         mode,
         design: mode === "collection" ? values.get("design") : "Création à partir d'une image fournie",
         laptop: {
