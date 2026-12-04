@@ -173,3 +173,21 @@ document.querySelectorAll("[data-skin-carousel]").forEach(carousel=>{
  previous.addEventListener("click",()=>track.scrollBy({left:-distance(),behavior:"smooth"}));
  next.addEventListener("click",()=>track.scrollBy({left:distance(),behavior:"smooth"}));
 });
+
+
+/* Guided setup configurator */
+(()=>{
+ const root=document.querySelector("#configurateur");if(!root)return;
+ const designs={
+  "01":{name:"NO RULES",mark:"NO<br>RULES",code:"SL — 001",caption:"NO RULES · STREET / PURPLE",background:"linear-gradient(135deg,#7c3aed,#211b2c 65%,#f08a65)"},
+  "02":{name:"FORM SHIFT",mark:"FORM<br>SHIFT",code:"SL — 002",caption:"FORM SHIFT · ABSTRACT / CORAL",background:"linear-gradient(135deg,#f08a65,#e8b3a0 55%,#5a2749)"},
+  "03":{name:"CORE MARK",mark:"S✳L",code:"SL — 003",caption:"CORE MARK · MINIMAL / MONO",background:"linear-gradient(135deg,#d9d9dc,#393943)"},
+  "04":{name:"STAY WEIRD",mark:"STAY<br>WEIRD",code:"SL — 004",caption:"STAY WEIRD · STREET / SILVER",background:"linear-gradient(135deg,#85838e,#27252e)"},
+  "05":{name:"OUT OF LINE",mark:"OUT<br>OF LINE",code:"SL — 005",caption:"OUT OF LINE · ABSTRACT / VIOLET",background:"linear-gradient(135deg,#7c3aed,#17121f)"},
+  "06":{name:"AFTER DARK",mark:"S✳L",code:"SL — 006",caption:"AFTER DARK · MINIMAL / BLACK",background:"linear-gradient(135deg,#17171c,#393943)"}
+ };
+ const design=root.querySelector("#config-design"),mark=root.querySelector("#config-preview-mark"),lid=root.querySelector(".config-lid"),code=root.querySelector("#config-preview-code"),caption=root.querySelector("#config-preview-caption"),total=root.querySelector("#config-total"),brand=root.querySelector("#config-brand"),model=root.querySelector("#config-model"),link=root.querySelector("#config-continue");
+ const prices={back:10,keyboard:15,pack:20};
+ function update(){const choice=design.value;const item=designs[choice];if(item){mark.innerHTML=item.mark;lid.style.background=item.background;code.textContent=item.code;caption.textContent=item.caption;}else{mark.textContent="YOUR\nART";lid.style.background="linear-gradient(135deg,#f08a65,#25212e)";code.textContent="SL — CUSTOM";caption.textContent="TON VISUEL · CUSTOM REQUEST";}const offer=root.querySelector('input[name="config-offer"]:checked')?.value||"back";total.textContent=prices[offer]+" USD";const params=new URLSearchParams({offer,design:choice==="custom"?"custom":choice});if(brand.value.trim())params.set("brand",brand.value.trim());if(model.value.trim())params.set("model",model.value.trim());link.href="/commande.html?"+params.toString()+"#demande";}
+ [design,brand,model,...root.querySelectorAll('input[name="config-offer"]')].forEach(el=>el.addEventListener("input",update));update();
+})();
