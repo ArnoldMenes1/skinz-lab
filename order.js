@@ -82,6 +82,26 @@
   designInput.addEventListener("change", () => handleFiles("design", designInput));
   deviceInput.addEventListener("change", () => handleFiles("device", deviceInput));
   updateMode();
+  // Prefill from the homepage configurator without skipping any required checks.
+  const query = new URLSearchParams(window.location.search);
+  const requestedOffer = query.get("offer");
+  if (requestedOffer && offers[requestedOffer]) {
+    const offerInput = $('input[name="offer"][value="' + requestedOffer + '"]', form);
+    if (offerInput) offerInput.checked = true;
+    updateOfferPrice();
+  }
+  const requestedDesign = query.get("design");
+  if (requestedDesign === "custom") {
+    const customMode = $('input[name="orderMode"][value="custom"]', form);
+    if (customMode) { customMode.checked = true; updateMode(); }
+  } else if (requestedDesign) {
+    const designMap = {"01":"NO RULES — Graffiti / Purple","02":"FORM SHIFT — Abstract / Coral","03":"CORE MARK — Minimal / Mono","04":"STAY WEIRD — Graffiti / Silver","05":"OUT OF LINE — Abstract / Violet","06":"AFTER DARK — Minimal / Black"};
+    const select = $("#design-choice");
+    if (select && designMap[requestedDesign]) select.value = designMap[requestedDesign];
+  }
+  const brandField = $('input[name="brand"]', form), modelField = $('input[name="model"]', form);
+  if (brandField && query.get("brand")) brandField.value = query.get("brand").slice(0,100);
+  if (modelField && query.get("model")) modelField.value = query.get("model").slice(0,160);
 
   async function uploadFile(file, category, orderId) {
     const data = new FormData();
